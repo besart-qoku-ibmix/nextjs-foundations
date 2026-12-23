@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
-const rawBlogUrl = process.env.BLOG_URL || process.env.NEXT_PUBLIC_BLOG_URL || 'http://localhost:3001';
+const rawBlogUrl =
+  process.env.BLOG_URL ||
+  process.env.NEXT_PUBLIC_BLOG_URL ||
+  'http://localhost:3001';
 // Normalize URL by removing any trailing slashes or accidental /blog suffix
 const blogUrl = rawBlogUrl.replace(/\/+$/, '').replace(/\/blog$/, '');
 
@@ -27,6 +30,10 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // Match Tailwind breakpoints
+    deviceSizes: [640, 768, 1024, 1280, 1536, 1920],
+    // Common UI sizes
+    imageSizes: [32, 48, 64, 96, 128, 192, 256],
     qualities: [75, 80, 85],
     remotePatterns: [
       {
