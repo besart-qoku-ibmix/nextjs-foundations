@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next';
 
-const blogUrl = process.env.BLOG_URL || 'http://localhost:3001';
+const rawBlogUrl = process.env.BLOG_URL || 'http://localhost:3001';
+// Normalize URL by removing any trailing slashes or accidental /blog suffix
+const blogUrl = rawBlogUrl.replace(/\/+$/, '').replace(/\/blog$/, '');
+
+console.log(`[next.config.ts] Configuring multi-zone rewrites to: ${blogUrl}`);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
