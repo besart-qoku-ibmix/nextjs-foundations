@@ -1,3 +1,5 @@
+export const instant = false;
+
 export default async function DocsPage(props: {
   params: Promise<{ slug: string[] }>
 }) {

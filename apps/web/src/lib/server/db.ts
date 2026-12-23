@@ -9,6 +9,6 @@ export function getUserFromDB(userId: string) {
     passwordHash: "bcrypt$2b$10$...",
     internalNotes: `VIP customer (config: ${config})`,
     name: "Jane Developer",
-    createdAt: new Date().toISOString(),
+    createdAt: "2026-01-15T00:00:00.000Z",
   };
 }

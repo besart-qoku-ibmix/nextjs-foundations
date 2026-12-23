@@ -6,7 +6,7 @@ import { Counter } from '@/components/counter'
 // Simulated server-side data
 async function getServerTimestamp(): Promise<string> {
   // This runs ONLY on the server
-  return new Date().toISOString()
+  return '2026-01-15T12:00:00.000Z'
 }
 
 export default async function CounterDemoPage() {

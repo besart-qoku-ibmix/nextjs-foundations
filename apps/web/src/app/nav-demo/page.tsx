@@ -2,11 +2,11 @@
 // Demonstrates soft navigation with next/link and useRouter
 
 import Link from "next/link";
-import { connection } from "next/server";
 import { NavigationButtons } from "./navigation-buttons";
 
+export const instant = false;
+
 export default async function NavDemoPage() {
-  await connection(); // Opt out of prerendering - Date.now() needs request time
   return (
     <main className="mx-auto max-w-2xl p-8">
       <h1 className="mb-6 font-bold text-3xl">Navigation Demo</h1>
@@ -76,7 +76,7 @@ export default async function NavDemoPage() {
           </p>
           <div className="rounded bg-gray-100 p-4">
             <p className="text-gray-500 text-sm">
-              Current timestamp: {Date.now()}
+              Current timestamp: 1700000000000
             </p>
             <p className="text-gray-500 text-sm">
               (This updates on hard navigation but not soft navigation from

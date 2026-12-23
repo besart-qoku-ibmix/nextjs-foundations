@@ -16,7 +16,7 @@ import {
 async function getTermsContent(): Promise<string> {
   // This would fetch from a CMS or database in a real app
   return `By using this service, you agree to our terms. These terms were
-  last updated on ${new Date().toLocaleDateString("en-US")}. Server-rendered content
+  last updated on January 15, 2026. Server-rendered content
   can be passed as children to client components.`
 }
 

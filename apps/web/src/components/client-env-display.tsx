@@ -1,20 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 export function ClientEnvDisplay() {
   const [clicks, setClicks] = useState(0)
-  const [isClient, setIsClient] = useState(false)
-
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
 
   return (
     <div className="rounded border p-4">
       <h3 className="font-bold">Client Component</h3>
       <p>Public: {process.env.NEXT_PUBLIC_APP_NAME}</p>
-      <p>Server-only: {isClient ? (process.env.INTERNAL_CONFIG || 'undefined') : 'undefined'}</p>
+      <p>Server-only: {process.env.INTERNAL_CONFIG || 'undefined'}</p>
       <button
         type="button"
         onClick={() => setClicks(clicks + 1)}

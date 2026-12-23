@@ -15,6 +15,8 @@ const posts: Record<string, { title: string; content: string }> = {
   },
 };
 
+export const instant = false;
+
 // In Next.js 16, params is a Promise that must be awaited
 export default async function PostPage(props: {
   params: Promise<{ slug: string }>;

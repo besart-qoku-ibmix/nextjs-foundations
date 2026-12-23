@@ -1,3 +1,5 @@
+export const instant = false;
+
 export default async function ShopPage(props: {
   params: Promise<{ slug?: string[] }>
 }) {

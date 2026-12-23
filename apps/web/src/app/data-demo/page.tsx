@@ -1,5 +1,7 @@
 import { fetchPosts, fetchStats, fetchUser } from "./data";
 
+export const instant = false;
+
 // Parallel fetch with timing measurement
 async function fetchParallel() {
   const startTime = performance.now();
