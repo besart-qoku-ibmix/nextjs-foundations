@@ -33,7 +33,7 @@ export default async function PostPage({ params }: Props) {
           <h1 className="font-bold text-4xl">{post.title}</h1>
           <p className="text-sm text-gray-500">
             {post.category} · {post.readingTime} min read ·{' '}
-            {post.publishedAt.toLocaleDateString()}
+            {post.publishedAt.toLocaleDateString("en-US")}
           </p>
           <p className="text-sm text-gray-500">By {post.author.name}</p>
         </header>

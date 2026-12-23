@@ -87,9 +87,39 @@ const generateBlogPost = (overrides?: Partial<BlogPost>): BlogPost => {
 // Memoize generated posts to maintain consistency during development
 let cachedPosts: BlogPost[] | null = null;
 
+const defaultPosts: BlogPost[] = [
+  generateBlogPost({
+    slug: 'hello-world',
+    title: 'Hello World',
+    category: 'general',
+    excerpt: 'Welcome to our blog!',
+    content:
+      'This is the first post. Welcome to the blog!\n\nHere you will find tutorials, tips, and insights on building modern web applications with Next.js.',
+  }),
+  generateBlogPost({
+    slug: 'nextjs-routing',
+    title: 'Next.js Routing',
+    category: 'tech',
+    excerpt: 'Learn about App Router dynamic routing and layouts.',
+    content:
+      'Next.js App Router provides powerful routing capabilities with dynamic segments, route groups, and nested layouts.\n\nIn this guide, we explore how to structure your application effectively.',
+  }),
+  generateBlogPost({
+    slug: 'react-tips',
+    title: 'React Tips',
+    category: 'tech',
+    excerpt: 'Helpful tips for building better React components.',
+    content:
+      'Learn how to optimize rendering, handle component composition cleanly, and avoid common performance pitfalls in React.',
+  }),
+];
+
 const getAllPosts = (): BlogPost[] => {
   if (!cachedPosts) {
-    cachedPosts = Array.from({ length: 50 }, () => generateBlogPost());
+    cachedPosts = [
+      ...defaultPosts,
+      ...Array.from({ length: 47 }, () => generateBlogPost()),
+    ];
   }
   return cachedPosts;
 };
